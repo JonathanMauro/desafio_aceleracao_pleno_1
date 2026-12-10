@@ -51,10 +51,13 @@
 
 # COMMAND ----------
 
+# MAGIC %run ./cidades
+
+# COMMAND ----------
+
 from pyspark.sql import functions as F
 from pyspark.sql.window import Window
 
-from cidades import CIDADES, caminhos
 
 SILVER  = "clima.silver.clima_diario"
 COLUNAS = spark.table(SILVER).columns          # o contrato, lido da própria tabela

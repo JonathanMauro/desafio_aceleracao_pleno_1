@@ -33,6 +33,10 @@
 
 # COMMAND ----------
 
+# MAGIC %run ./cidades
+
+# COMMAND ----------
+
 import datetime as dt
 import json
 import os
@@ -41,7 +45,6 @@ import time
 import requests
 from pyspark.sql import functions as F
 
-from cidades import API, CIDADES, VARIAVEIS_DIARIAS, caminhos
 
 dbutils.widgets.dropdown("cidade", "juiz_de_fora", list(CIDADES))
 dbutils.widgets.text("ano_inicio", "2023")

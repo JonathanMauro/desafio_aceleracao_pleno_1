@@ -1,9 +1,10 @@
-"""Configuração compartilhada do projeto: o catálogo, as cidades e as variáveis pedidas à API.
+# Databricks notebook source
+# MAGIC %md
+# MAGIC # cidades · configuração compartilhada
+# MAGIC Catálogo, cidades e variáveis pedidas à API. Os outros notebooks carregam este com `%run ./cidades`.
+# MAGIC Nova cidade = nova entrada em `CIDADES`, nunca um notebook copiado.
 
-Este arquivo é um módulo Python comum (sem o cabeçalho "Databricks notebook source"),
-importado pelos notebooks com `from cidades import ...`. Nova cidade = nova entrada em CIDADES,
-nunca um notebook copiado.
-"""
+# COMMAND ----------
 
 CATALOGO = "clima"
 TOPICO = "clima_diario"
