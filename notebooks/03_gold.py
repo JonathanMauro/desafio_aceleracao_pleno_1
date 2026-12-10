@@ -30,18 +30,7 @@
 # COMMAND ----------
 
 # MAGIC %sql
-# MAGIC CREATE OR REPLACE TABLE clima.gold.dias_extremos_por_mes (
-# MAGIC   cidade COMMENT 'Slug da cidade',
-# MAGIC   mes COMMENT 'Primeiro dia do mês, no fuso da cidade',
-# MAGIC   dias COMMENT 'Dias com dq_ok no mês. Soma por cidade = linhas dq_ok da Silver',
-# MAGIC   dias_com_chuva COMMENT 'Dias com precipitação >= 1 mm',
-# MAGIC   dias_chuva_forte COMMENT 'Dias com precipitação >= 30 mm',
-# MAGIC   dias_calor_extremo COMMENT 'Dias com máxima >= 35 °C',
-# MAGIC   precipitacao_mm COMMENT 'Chuva total do mês, em mm',
-# MAGIC   maior_chuva_dia_mm COMMENT 'Maior precipitação num único dia do mês, em mm',
-# MAGIC   temp_max_media_c COMMENT 'Média das máximas diárias, em °C',
-# MAGIC   temp_max_absoluta_c COMMENT 'Maior máxima do mês, em °C'
-# MAGIC )
+# MAGIC CREATE OR REPLACE TABLE clima.gold.dias_extremos_por_mes
 # MAGIC COMMENT 'Dias de chuva forte (>= 30 mm) e calor extremo (máx >= 35 °C) por cidade e mês. Origem: clima.silver.clima_diario, dq_ok = true'
 # MAGIC AS
 # MAGIC SELECT cidade,
@@ -58,6 +47,17 @@
 # MAGIC WHERE dq_ok
 # MAGIC GROUP BY ALL;
 # MAGIC
+# MAGIC ALTER TABLE clima.gold.dias_extremos_por_mes ALTER COLUMN cidade COMMENT 'Slug da cidade';
+# MAGIC ALTER TABLE clima.gold.dias_extremos_por_mes ALTER COLUMN mes COMMENT 'Primeiro dia do mês, no fuso da cidade';
+# MAGIC ALTER TABLE clima.gold.dias_extremos_por_mes ALTER COLUMN dias COMMENT 'Dias com dq_ok no mês. Soma por cidade = linhas dq_ok da Silver';
+# MAGIC ALTER TABLE clima.gold.dias_extremos_por_mes ALTER COLUMN dias_com_chuva COMMENT 'Dias com precipitação >= 1 mm';
+# MAGIC ALTER TABLE clima.gold.dias_extremos_por_mes ALTER COLUMN dias_chuva_forte COMMENT 'Dias com precipitação >= 30 mm';
+# MAGIC ALTER TABLE clima.gold.dias_extremos_por_mes ALTER COLUMN dias_calor_extremo COMMENT 'Dias com máxima >= 35 °C';
+# MAGIC ALTER TABLE clima.gold.dias_extremos_por_mes ALTER COLUMN precipitacao_mm COMMENT 'Chuva total do mês, em mm';
+# MAGIC ALTER TABLE clima.gold.dias_extremos_por_mes ALTER COLUMN maior_chuva_dia_mm COMMENT 'Maior precipitação num único dia do mês, em mm';
+# MAGIC ALTER TABLE clima.gold.dias_extremos_por_mes ALTER COLUMN temp_max_media_c COMMENT 'Média das máximas diárias, em °C';
+# MAGIC ALTER TABLE clima.gold.dias_extremos_por_mes ALTER COLUMN temp_max_absoluta_c COMMENT 'Maior máxima do mês, em °C';
+# MAGIC
 # MAGIC SELECT * FROM clima.gold.dias_extremos_por_mes ORDER BY cidade, mes;
 
 # COMMAND ----------
@@ -68,19 +68,7 @@
 # COMMAND ----------
 
 # MAGIC %sql
-# MAGIC CREATE OR REPLACE TABLE clima.gold.resumo_anual (
-# MAGIC   cidade COMMENT 'Slug da cidade',
-# MAGIC   ano COMMENT 'Ano, no fuso da cidade',
-# MAGIC   dias COMMENT 'Dias com dq_ok no ano. Soma por cidade = linhas dq_ok da Silver',
-# MAGIC   precipitacao_mm COMMENT 'Chuva total do ano, em mm',
-# MAGIC   dias_com_chuva COMMENT 'Dias com precipitação >= 1 mm',
-# MAGIC   dias_chuva_forte COMMENT 'Dias com precipitação >= 30 mm',
-# MAGIC   dias_calor_extremo COMMENT 'Dias com máxima >= 35 °C',
-# MAGIC   temp_media_c COMMENT 'Média de (máxima + mínima) / 2, em °C',
-# MAGIC   temp_max_absoluta_c COMMENT 'Maior máxima do ano, em °C',
-# MAGIC   temp_min_absoluta_c COMMENT 'Menor mínima do ano, em °C',
-# MAGIC   maior_chuva_dia_mm COMMENT 'Maior precipitação num único dia, em mm'
-# MAGIC )
+# MAGIC CREATE OR REPLACE TABLE clima.gold.resumo_anual
 # MAGIC COMMENT 'Resumo climático anual por cidade. Origem: clima.silver.clima_diario, dq_ok = true'
 # MAGIC AS
 # MAGIC SELECT cidade,
@@ -97,6 +85,18 @@
 # MAGIC FROM clima.silver.clima_diario
 # MAGIC WHERE dq_ok
 # MAGIC GROUP BY ALL;
+# MAGIC
+# MAGIC ALTER TABLE clima.gold.resumo_anual ALTER COLUMN cidade COMMENT 'Slug da cidade';
+# MAGIC ALTER TABLE clima.gold.resumo_anual ALTER COLUMN ano COMMENT 'Ano, no fuso da cidade';
+# MAGIC ALTER TABLE clima.gold.resumo_anual ALTER COLUMN dias COMMENT 'Dias com dq_ok no ano. Soma por cidade = linhas dq_ok da Silver';
+# MAGIC ALTER TABLE clima.gold.resumo_anual ALTER COLUMN precipitacao_mm COMMENT 'Chuva total do ano, em mm';
+# MAGIC ALTER TABLE clima.gold.resumo_anual ALTER COLUMN dias_com_chuva COMMENT 'Dias com precipitação >= 1 mm';
+# MAGIC ALTER TABLE clima.gold.resumo_anual ALTER COLUMN dias_chuva_forte COMMENT 'Dias com precipitação >= 30 mm';
+# MAGIC ALTER TABLE clima.gold.resumo_anual ALTER COLUMN dias_calor_extremo COMMENT 'Dias com máxima >= 35 °C';
+# MAGIC ALTER TABLE clima.gold.resumo_anual ALTER COLUMN temp_media_c COMMENT 'Média de (máxima + mínima) / 2, em °C';
+# MAGIC ALTER TABLE clima.gold.resumo_anual ALTER COLUMN temp_max_absoluta_c COMMENT 'Maior máxima do ano, em °C';
+# MAGIC ALTER TABLE clima.gold.resumo_anual ALTER COLUMN temp_min_absoluta_c COMMENT 'Menor mínima do ano, em °C';
+# MAGIC ALTER TABLE clima.gold.resumo_anual ALTER COLUMN maior_chuva_dia_mm COMMENT 'Maior precipitação num único dia, em mm';
 # MAGIC
 # MAGIC SELECT * FROM clima.gold.resumo_anual ORDER BY cidade, ano;
 
