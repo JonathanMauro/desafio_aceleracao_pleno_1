@@ -59,27 +59,56 @@ API Open-Meteo ──► landing (volume) ──► bronze ──► silver ─�
 
 ## Data quality (Silver)
 
+Antes das regras, o perfil do dado (2023–2025, 5 cidades): mínima mais baixa **2,4 °C** (Porto Alegre), máxima mais
+alta **40,0 °C** (Rio de Janeiro), maior chuva num dia **136,9 mm** (Rio de Janeiro), nenhum nulo, nenhum dia com
+máxima menor que a mínima. As faixas de R6 e R7 ficam bem acima disso, perto dos recordes já medidos no Brasil: a
+regra pega erro de dado, e não um dia extremo de verdade (que é exatamente o que a Gold quer contar).
+
 | # | Regra | Violações | Ação |
 |---|---|---:|---|
-| R1 | chave `(cidade, data)` sem nulo e sem repetição | _a preencher após a execução_ | falha o Job |
-| R2 | cada `(cidade, ano)` com todos os dias do ano | | falha o Job |
-| R3 | `data` não está no futuro nem depois de `extraido_em` | | falha o Job |
-| R4 | temperatura e precipitação não nulas | | marca (`sem_medicao`) |
-| R5 | `temp_max_c >= temp_min_c` | | marca |
-| R6 | temperaturas entre −10 °C e 46 °C | | marca |
-| R7 | precipitação entre 0 e 400 mm | | marca |
+| R1 | chave `(cidade, data)` sem nulo e sem repetição | 0 | falha o Job |
+| R2 | cada `(cidade, ano)` com todos os dias do ano | 0 | falha o Job |
+| R3 | `data` não está no futuro nem depois de `extraido_em` | 0 | falha o Job |
+| R4 | temperatura e precipitação não nulas | 0 | marca (`sem_medicao`) |
+| R5 | `temp_max_c >= temp_min_c` | 0 | marca (`max_menor_que_min`) |
+| R6 | temperaturas entre −10 °C e 46 °C | 0 | marca (`temperatura_implausivel`) |
+| R7 | precipitação entre 0 e 400 mm | 0 | marca (`precipitacao_implausivel`) |
 
 As linhas marcadas ficam na Silver com o motivo em `dq_problemas`, e a Gold usa só `dq_ok = true`.
+Resultado: **5.480 linhas, 5.480 com `dq_ok`**.
 
 ## Conferências
 
 | Onde | Esperado | Obtido |
 |---|---:|---:|
-| landing: dias por arquivo = dias do ano | 365 / 366 | |
-| bronze: linhas por cidade (1 extração) | 3 | |
-| silver: linhas | 5.480 | |
-| silver: 2º `MERGE` | 0 linhas | |
-| gold: soma de `dias` por cidade = linhas `dq_ok` da Silver | igual | |
+| landing → bronze: dias em cada resposta = dias do ano | 365 / 366 / 365 | 365 / 366 / 365, nas 5 cidades |
+| bronze: linhas por cidade (3 anos, 1 extração) | 3 | 3 |
+| bronze: linhas novas na 2ª execução do Job | 0 | 0 |
+| silver: linhas | 5.480 | 5.480 (1.096 por cidade) |
+| silver × bronze: linhas = `(cidade, data)` distintos da Bronze | igual | igual |
+| silver: 2º `MERGE` | 0 linhas | 0 (e 0 linhas gravadas na 2ª execução do Job) |
+| gold × silver: soma de `dias` por cidade nas duas Gold = linhas `dq_ok` | 1.096 | 1.096 nas 5 cidades |
+
+`extraido_em` é a data no relógio do cluster (UTC).
+
+## Resposta
+
+2023 a 2025, somando os três anos:
+
+| Cidade | Dias de chuva forte (≥ 30 mm) | Dias de calor extremo (máx ≥ 35 °C) | Chuva média anual |
+|---|---:|---:|---:|
+| Porto Alegre | 46 | 34 | 1.696 mm |
+| Manaus | 12 | 82 | 1.714 mm |
+| Belo Horizonte | 12 | 7 | 1.077 mm |
+| Rio de Janeiro | 10 | 41 | 901 mm |
+| Juiz de Fora | 7 | 2 | 1.145 mm |
+
+- **Chuva forte:** Porto Alegre lidera com folga, com 18 dias só em 2023 e 16 em 2024 (o ano das enchentes no RS).
+- **Calor extremo:** Manaus concentra os dias acima de 35 °C, sobretudo em 2023 (45) e 2024 (34); em 2025, ano bem
+  mais chuvoso lá (2.318 mm), caiu para 3. O Rio vem em seguida e tem a maior máxima do período, 40,0 °C.
+- **Juiz de Fora** é a mais amena: 7 dias de chuva forte e 2 de calor extremo em três anos.
+
+O detalhe mês a mês está em `clima.gold.dias_extremos_por_mes`.
 
 ## Como rodar
 
