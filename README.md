@@ -91,6 +91,12 @@ Resultado: **5.480 linhas, 5.480 com `dq_ok`**.
 
 `extraido_em` é a data no relógio do cluster (UTC).
 
+## Execução do Job
+
+Run completo do `pipeline_clima`: as cinco Bronzes, a Silver e a Gold com sucesso.
+
+![Run do Job com todas as tasks verdes](docs/run_job_tasks_verdes.png)
+
 ## Resposta
 
 2023 a 2025, somando os três anos:
